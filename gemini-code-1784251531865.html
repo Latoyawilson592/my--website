@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Organic Linen Tee | Zenith Thread Co.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ZENITH THREAD CO.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="checkout.html">Checkout & Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Product Details Layout -->
+  <div class="container py-5">
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="p-5 border rounded text-center bg-light">
+          <span style="font-size: 12rem;">👕</span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h1 class="fw-bold">The Organic Linen Tee</h1>
+        <p class="fs-4 text-muted">$45.00</p>
+        <hr class="my-4">
+        <p>A classic cut crew neck, made of 100% GOTS certified organic plant-based flax fibers. This material breathes beautifully, and gets naturally softer with every single wash.</p>
+        
+        <!-- Options form -->
+        <div class="mb-4">
+          <label for="sizeSelect" class="form-label fw-bold">Select Size</label>
+          <select class="form-select w-50" id="sizeSelect">
+            <option>Small (S)</option>
+            <option selected>Medium (M)</option>
+            <option>Large (L)</option>
+          </select>
+        </div>
+
+        <button class="btn btn-success btn-lg w-100" id="addToCartBtn" style="background-color:var(--primary-color); border:none;">Add to Bag</button>
+
+        <!-- Alert to mimic dynamic behavior -->
+        <div class="alert alert-success mt-3 d-none" id="cartAlert" role="alert">
+          Item successfully added to your cart session! Check out details on the next page.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-5 bg-dark text-white-50 mt-5">
+    <div class="container text-center">
+      <small>&copy; 2026 Zenith Thread Co.</small>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      const sizeSelected = document.getElementById('sizeSelect').value;
+      // Storing static choice variables inside local storage to simulate integration between views
+      localStorage.setItem('cart_item', 'Organic Linen Tee');
+      localStorage.setItem('cart_size', sizeSelected);
+      localStorage.setItem('cart_price', '45.00');
+
+      const alertEl = document.getElementById('cartAlert');
+      alertEl.classList.remove('d-none');
+      setTimeout(() => alertEl.classList.add('d-none'), 4000);
+    });
+  </script>
+</body>
+</html>

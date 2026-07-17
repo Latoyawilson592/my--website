@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Zenith Thread Co.</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">ZENITH THREAD CO.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="checkout.html">Checkout & Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container py-5">
+    <div class="row">
+      <!-- Sidebar Filters -->
+      <aside class="col-lg-3 mb-4">
+        <div class="p-4 border rounded bg-light">
+          <h5 class="fw-bold mb-4">Categories</h5>
+          <div class="form-check mb-2">
+            <input class="form-check-input filter-opt" type="radio" name="category" id="catAll" value="all" checked>
+            <label class="form-check-label" for="catAll">All Products</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input filter-opt" type="radio" name="category" id="catTops" value="tops">
+            <label class="form-check-label" for="catTops">Tops & Shirts</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input filter-opt" type="radio" name="category" id="catAccess" value="accessories">
+            <label class="form-check-label" for="catAccess">Accessories</label>
+          </div>
+          <hr class="my-4">
+          <p class="small text-muted">Simulates interactive catalog filtering using JavaScript DOM manipulation.</p>
+        </div>
+      </aside>
+
+      <!-- Products Display Area -->
+      <main class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold m-0">The Collection</h2>
+          <span id="productCount" class="text-muted">Showing 3 items</span>
+        </div>
+
+        <div class="row" id="productGrid">
+          <!-- Item 1 -->
+          <div class="col-md-6 col-xl-4 mb-4 product-item" data-category="tops">
+            <div class="product-card">
+              <div class="product-image-container">
+                <span class="product-placeholder-img">👕</span>
+              </div>
+              <div class="p-4">
+                <h5 class="fw-bold text-dark">The Organic Linen Tee</h5>
+                <p class="text-muted mb-2">$45.00</p>
+                <a href="details.html" class="btn btn-outline-success btn-sm w-100" style="color:var(--primary-color); border-color:var(--primary-color);">Detail Options</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="col-md-6 col-xl-4 mb-4 product-item" data-category="tops">
+            <div class="product-card">
+              <div class="product-image-container">
+                <span class="product-placeholder-img">🧥</span>
+              </div>
+              <div class="p-4">
+                <h5 class="fw-bold text-dark">Recycled Denim Jacket</h5>
+                <p class="text-muted mb-2">$89.00</p>
+                <a href="details.html" class="btn btn-outline-success btn-sm w-100" style="color:var(--primary-color); border-color:var(--primary-color);">Detail Options</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="col-md-6 col-xl-4 mb-4 product-item" data-category="accessories">
+            <div class="product-card">
+              <div class="product-image-container">
+                <span class="product-placeholder-img">🧣</span>
+              </div>
+              <div class="p-4">
+                <h5 class="fw-bold text-dark">Eco-Weave Cozy Scarf</h5>
+                <p class="text-muted mb-2">$32.00</p>
+                <a href="details.html" class="btn btn-outline-success btn-sm w-100" style="color:var(--primary-color); border-color:var(--primary-color);">Detail Options</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="py-5 bg-dark text-white-50">
+    <div class="container text-center">
+      <small>&copy; 2026 Zenith Thread Co.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Client-side interactive DOM filtering logic (LO3 assessment criteria)
+    const filters = document.querySelectorAll('.filter-opt');
+    const items = document.querySelectorAll('.product-item');
+    const counter = document.getElementById('productCount');
+
+    filters.forEach(filter => {
+      filter.addEventListener('change', () => {
+        let selected = filter.value;
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          if (selected === 'all' || item.getAttribute('data-category') === selected) {
+            item.style.display = 'block';
+            visibleCount++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+        counter.textContent = `Showing ${visibleCount} item(s)`;
+      });
+    });
+  </script>
+</body>
+</html>

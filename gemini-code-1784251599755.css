@@ -1,0 +1,88 @@
+/* Color Palette & Custom Variables */
+:root {
+  --primary-color: #1b4332; /* Eco-Forest Green */
+  --secondary-color: #40916c;
+  --accent-color: #f4f9f4;
+  --text-dark: #2d312e;
+  --text-light: #ffffff;
+  --border-light: #e0e0e0;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  color: var(--text-dark);
+  background-color: #ffffff;
+  line-height: 1.6;
+}
+
+/* Custom Navigation & Header Styling */
+.navbar-brand {
+  font-weight: 700;
+  color: var(--primary-color) !important;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: var(--text-dark) !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--secondary-color) !important;
+}
+
+.bg-primary-custom {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+
+/* Product Card Improvements */
+.product-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.product-image-container {
+  background-color: #f9f9f9;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-placeholder-img {
+  font-size: 5rem;
+  color: #ccc;
+}
+
+.badge-eco {
+  background-color: var(--secondary-color);
+  color: white;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
+/* Checkout Page and Custom Styling */
+.cart-summary-card {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  background-color: var(--accent-color);
+}
+
+/* Footer Grid */
+footer {
+  border-top: 1px solid var(--border-light);
+}
